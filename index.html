@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Emotion Cards</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <section class="welcome-section">
+        <h1>Welcome to Your Emotion Toolkit</h1>
+        <p>Search for a feeling to see a helpful response.</p>
+        <div class="search-container">
+            <input type="text" id="cardSearch" onkeyup="searchCards()" placeholder="Type an emotion (e.g. Sad, Angry)...">
+        </div>
+    </section>
+
+    <main class="card-container" id="cardGrid">
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Sad</h2></div><div class="card-back"><p>Listen to music or write it out.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Bored</h2></div><div class="card-back"><p>Start a 5-minute doodle.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Tired</h2></div><div class="card-back"><p>Set a 15-minute rest timer.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Lonely</h2></div><div class="card-back"><p>Text one friend or go to a park.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Disappointed</h2></div><div class="card-back"><p>Breathe. Tomorrow is a new day.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Happy</h2></div><div class="card-back"><p>Share your joy with someone!</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Calm</h2></div><div class="card-back"><p>Enjoy the peace. Breathe deeply.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Grateful</h2></div><div class="card-back"><p>Name 3 things you appreciate.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Proud</h2></div><div class="card-back"><p>Acknowledge your hard work!</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Focused</h2></div><div class="card-back"><p>Stay in the flow. Drink water.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Anxious</h2></div><div class="card-back"><p>Try 5-4-3-2-1 grounding.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Frustrated</h2></div><div class="card-back"><p>Step away for 2 minutes.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Silly</h2></div><div class="card-back"><p>Have fun, but stay safe!</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Nervous</h2></div><div class="card-back"><p>Breathe into the butterflies.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Confused</h2></div><div class="card-back"><p>Ask a question. It's okay.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Angry</h2></div><div class="card-back"><p>Squeeze a stress ball.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Overwhelmed</h2></div><div class="card-back"><p>One thing at a time. Stop.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Terrified</h2></div><div class="card-back"><p>Feet on the floor. You are safe.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Hurt</h2></div><div class="card-back"><p>Be kind to yourself today.</p></div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Out of Control</h2></div><div class="card-back"><p>Hands in pockets. Wait it out.</p></div></div></div>
+    </main>
+
+    <script>
+        function searchCards() {
+            let input = document.getElementById('cardSearch').value.toLowerCase();
+            let cards = document.getElementsByClassName('card');
+            for (let i = 0; i < cards.length; i++) {
+                let emotion = cards[i].querySelector('h2').innerText.toLowerCase();
+                cards[i].style.display = emotion.includes(input) ? "block" : "none";
+            }
+        }
+    </script>
+</body>
+</html>
