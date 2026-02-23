@@ -3,40 +3,72 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Emotion Cards</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Emotion Response Toolkit</title>
+    <style>
+        /* CSS INCLUDED INSIDE HTML TO ENSURE FLIPPING WORKS */
+        body { font-family: 'Segoe UI', sans-serif; background-color: #f0f4f8; margin: 0; display: flex; flex-direction: column; align-items: center; }
+        header { text-align: center; padding: 30px; background: #dbeafe; width: 100%; border-bottom: 3px solid #3b82f6; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        .search-input { padding: 12px 20px; width: 320px; border-radius: 25px; border: 2px solid #3b82f6; outline: none; margin-top: 15px; font-size: 16px; }
+        
+        .card-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; padding: 40px; max-width: 1200px; }
+        
+        /* The Flip Logic */
+        .card { width: 220px; height: 160px; perspective: 1000px; cursor: pointer; }
+        .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.6s; transform-style: preserve-3d; }
+        .card.flipped .card-inner { transform: rotateY(180deg); }
+
+        .card-front, .card-back { position: absolute; width: 100%; height: 100%; backface-visibility: hidden; border-radius: 15px; display: flex; flex-direction: column; align-items: center; justify-content: center; box-shadow: 0 4px 8px rgba(0,0,0,0.1); padding: 15px; box-sizing: border-box; }
+        .card-back { transform: rotateY(180deg); background-color: white; color: #333; border: 2px solid #ddd; font-size: 14px; line-height: 1.4; }
+
+        /* Zone Colors */
+        .blue { background-color: #bfdbfe; color: #1e3a8a; border: 2px solid #3b82f6; }
+        .green { background-color: #bbf7d0; color: #166534; border: 2px solid #16a34a; }
+        .yellow { background-color: #fef08a; color: #854d0e; border: 2px solid #ca8a04; }
+        .red { background-color: #fecaca; color: #991b1b; border: 2px solid #dc2626; }
+        
+        h2 { margin: 5px 0 0 0; font-size: 22px; }
+        .emoji { font-size: 40px; }
+        small { margin-top: 10px; opacity: 0.7; font-size: 11px; }
+
+        @media print {
+            header, .search-input, small { display: none; }
+            .card { break-inside: avoid; margin-bottom: 20px; }
+            .card-inner { transform: none !important; }
+            .card-back { position: relative; transform: none; display: block; margin-top: 5px; border: 1px dashed #000; }
+        }
+    </style>
 </head>
 <body>
 
-    <section class="welcome-section">
-        <h1>Welcome to Your Emotion Toolkit</h1>
-        <p>Search for a feeling to see a helpful response.</p>
-        <div class="search-container">
-            <input type="text" id="cardSearch" onkeyup="searchCards()" placeholder="Type an emotion (e.g. Sad, Angry)...">
-        </div>
-    </section>
+    <header>
+        <h1>Emotion Response Toolkit</h1>
+        <input type="text" id="cardSearch" class="search-input" onkeyup="searchCards()" placeholder="Search (e.g. Happy, Angry, Sad)...">
+    </header>
 
-    <main class="card-container" id="cardGrid">
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Sad</h2></div><div class="card-back"><p>Listen to music or write it out.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Bored</h2></div><div class="card-back"><p>Start a 5-minute doodle.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Tired</h2></div><div class="card-back"><p>Set a 15-minute rest timer.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Lonely</h2></div><div class="card-back"><p>Text one friend or go to a park.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><h2>Disappointed</h2></div><div class="card-back"><p>Breathe. Tomorrow is a new day.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Happy</h2></div><div class="card-back"><p>Share your joy with someone!</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Calm</h2></div><div class="card-back"><p>Enjoy the peace. Breathe deeply.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Grateful</h2></div><div class="card-back"><p>Name 3 things you appreciate.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Proud</h2></div><div class="card-back"><p>Acknowledge your hard work!</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><h2>Focused</h2></div><div class="card-back"><p>Stay in the flow. Drink water.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Anxious</h2></div><div class="card-back"><p>Try 5-4-3-2-1 grounding.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Frustrated</h2></div><div class="card-back"><p>Step away for 2 minutes.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Silly</h2></div><div class="card-back"><p>Have fun, but stay safe!</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Nervous</h2></div><div class="card-back"><p>Breathe into the butterflies.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><h2>Confused</h2></div><div class="card-back"><p>Ask a question. It's okay.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Angry</h2></div><div class="card-back"><p>Squeeze a stress ball.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Overwhelmed</h2></div><div class="card-back"><p>One thing at a time. Stop.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Terrified</h2></div><div class="card-back"><p>Feet on the floor. You are safe.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Hurt</h2></div><div class="card-back"><p>Be kind to yourself today.</p></div></div></div>
-        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><h2>Out of Control</h2></div><div class="card-back"><p>Hands in pockets. Wait it out.</p></div></div></div>
+    <main class="card-grid" id="cardGrid">
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><span class="emoji">😢</span><h2>Sad</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Listen to your favorite music or write your feelings in a journal.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><span class="emoji">😑</span><h2>Bored</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Start a 5-minute doodle or try a new quick puzzle.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><span class="emoji">😴</span><h2>Tired</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Set a 15-minute timer for a power rest or drink cold water.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><span class="emoji">🚶‍♂️</span><h2>Lonely</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Text a friend, call a family member, or go for a walk.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front blue"><span class="emoji">😞</span><h2>Disappointed</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Take 3 deep breaths. Tomorrow is a fresh start.</div></div></div>
+
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><span class="emoji">😊</span><h2>Happy</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Share your joy with someone or do something kind for others.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><span class="emoji">😌</span><h2>Calm</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Enjoy the moment. Practice a 1-minute meditation.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><span class="emoji">🙏</span><h2>Grateful</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Write down three small things that went well today.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><span class="emoji">⭐</span><h2>Proud</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Celebrate your hard work and give yourself credit!</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front green"><span class="emoji">🎯</span><h2>Focused</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Stay in the flow. Remove any distractions and keep going.</div></div></div>
+
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><span class="emoji">😰</span><h2>Anxious</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> 5-4-3-2-1 Grounding: Name 5 things you see, 4 you can touch...</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><span class="emoji">😤</span><h2>Frustrated</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Step away for 2 minutes and stretch your arms.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><span class="emoji">🤪</span><h2>Silly</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Enjoy the energy, but make sure it is a safe time for it.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><span class="emoji">🦋</span><h2>Nervous</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Butterflies are just energy. Use it to power your task.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front yellow"><span class="emoji">🤔</span><h2>Confused</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Ask one specific question to get the help you need.</div></div></div>
+
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><span class="emoji">😠</span><h2>Angry</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Squeeze a stress ball or push against a wall for 10 seconds.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><span class="emoji">🤯</span><h2>Overwhelmed</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> STOP. Pick only one tiny thing to do next. Just one.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><span class="emoji">😱</span><h2>Terrified</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Put both feet flat on the floor. Remind yourself: "I am safe."</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><span class="emoji">🩹</span><h2>Hurt</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Be kind to yourself. Seek a safe person or comfort item.</div></div></div>
+        <div class="card" onclick="this.classList.toggle('flipped')"><div class="card-inner"><div class="card-front red"><span class="emoji">🌋</span><h2>Out of Control</h2><small>Click to flip</small></div><div class="card-back"><strong>Try:</strong> Hands in pockets. Sit down. Wait for the big wave to pass.</div></div></div>
     </main>
 
     <script>
@@ -44,7 +76,7 @@
             let input = document.getElementById('cardSearch').value.toLowerCase();
             let cards = document.getElementsByClassName('card');
             for (let i = 0; i < cards.length; i++) {
-                let emotion = cards[i].querySelector('h2').innerText.toLowerCase();
+                let emotion = cards[i].innerText.toLowerCase();
                 cards[i].style.display = emotion.includes(input) ? "block" : "none";
             }
         }
